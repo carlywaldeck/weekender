@@ -1,6 +1,6 @@
 # Data report
 
-Generated 2026-12-03 by `scripts/build-data.mjs`. This compares the original hand-written estimates in the app with the values computed from open data.
+Generated 2026-12-07 by `scripts/build-data.mjs`. This compares the original hand-written estimates in the app with the values computed from open data.
 
 ## Best months (1–5 scores)
 
@@ -29,9 +29,9 @@ Biggest disagreements (average points off per month):
 | City | Estimate | Data | Price level | Source |
 |---|---|---|---|---|
 | Naples | 54 | 87 | 1.07 | eurostat |
-| Kraków | 44 | 73 | 0.92 | eurostat |
 | Warsaw | 48 | 76 | 0.92 | eurostat |
 | Wrocław | 41 | 69 | 0.92 | eurostat |
+| Kraków | 44 | 71 | 0.92 | eurostat |
 | Marseille | 60 | 87 | 1.1 | eurostat |
 | Palermo | 49 | 76 | 1.07 | eurostat |
 | Reykjavík | 106 | 132 | 1.67 | eurostat |
@@ -95,14 +95,14 @@ Agreement = share of cities where the hand-picked tag and the data (top 40% of c
 
 ## Flight fares and the flight price model
 
-- Real round-trip fares (Travelpayouts / Aviasales, fetched 2026-12-03): **25460** route-months on **8317** routes, each the median of up to 5 weekly snapshots (1 so far)
-- Models: ridge regression on log(fare), trained on 21000 fares. "New route": 11 features (log distance, log distance², demand at destination that month, demand at home that month, destination price level, destination popularity, home popularity, how cheap flights from this airport are, how cheap flights to this airport are, how cheap this month is, short hop (< 500 km)). "Known route" adds: this route in other months, has other months, the reverse route, has reverse route
+- Real round-trip fares (Travelpayouts / Aviasales, fetched 2026-12-07): **27645** route-months on **8668** routes, each the median of up to 5 weekly snapshots (1 so far)
+- Models: ridge regression on log(fare), trained on 22759 fares. "New route": 11 features (log distance, log distance², demand at destination that month, demand at home that month, destination price level, destination popularity, home popularity, how cheap flights from this airport are, how cheap flights to this airport are, how cheap this month is, short hop (< 500 km)). "Known route" adds: this route in other months, has other months, the reverse route, has reverse route
 
 | Test | Typical error | Average error |
 |---|---|---|
-| New-route model, 1313 routes it never saw | **25%** | 36% |
-| Old distance formula, same routes | 35% | 43% |
-| Missing month: reverse route's real fare that month (1594 cases) | **16%** | 24% |
-| Missing month: known-route model (2432 cases) | **20%** | 27% |
-| **All flight prices people see** (16% real fares, 6% reverse, 39% known-route model, 39% new-route model) | **18%** | 26% |
+| New-route model, 1369 routes it never saw | **24%** | 33% |
+| Old distance formula, same routes | 34% | 40% |
+| Missing month: reverse route's real fare that month (1689 cases) | **16%** | 25% |
+| Missing month: known-route model (2650 cases) | **20%** | 27% |
+| **All flight prices people see** (17% real fares, 6% reverse, 39% known-route model, 37% new-route model) | **16%** | 24% |
 
