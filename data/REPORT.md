@@ -1,6 +1,6 @@
 # Data report
 
-Generated 2026-12-14 by `scripts/build-data.mjs`. This compares the original hand-written estimates in the app with the values computed from open data.
+Generated 2026-12-21 by `scripts/build-data.mjs`. This compares the original hand-written estimates in the app with the values computed from open data.
 
 ## Best months (1–5 scores)
 
@@ -95,14 +95,14 @@ Agreement = share of cities where the hand-picked tag and the data (top 40% of c
 
 ## Flight fares and the flight price model
 
-- Real round-trip fares (Travelpayouts / Aviasales, fetched 2026-12-14): **34897** route-months on **8442** routes, each the median of up to 5 weekly snapshots (1 so far)
-- Models: ridge regression on log(fare), trained on 28762 fares. "New route": 11 features (log distance, log distance², demand at destination that month, demand at home that month, destination price level, destination popularity, home popularity, how cheap flights from this airport are, how cheap flights to this airport are, how cheap this month is, short hop (< 500 km)). "Known route" adds: this route in other months, has other months, the reverse route, has reverse route
+- Real round-trip fares (Travelpayouts / Aviasales, fetched 2026-12-21): **42930** route-months on **8393** routes, each the median of up to 5 weekly snapshots (1 so far)
+- Models: ridge regression on log(fare), trained on 35701 fares. "New route": 11 features (log distance, log distance², demand at destination that month, demand at home that month, destination price level, destination popularity, home popularity, how cheap flights from this airport are, how cheap flights to this airport are, how cheap this month is, short hop (< 500 km)). "Known route" adds: this route in other months, has other months, the reverse route, has reverse route
 
 | Test | Typical error | Average error |
 |---|---|---|
-| New-route model, 1338 routes it never saw | **24%** | 34% |
-| Old distance formula, same routes | 34% | 41% |
-| Missing month: reverse route's real fare that month (2513 cases) | **15%** | 24% |
-| Missing month: known-route model (3078 cases) | **19%** | 27% |
-| **All flight prices people see** (22% real fares, 7% reverse, 33% known-route model, 39% new-route model) | **15%** | 23% |
+| New-route model, 1333 routes it never saw | **24%** | 32% |
+| Old distance formula, same routes | 36% | 41% |
+| Missing month: reverse route's real fare that month (3518 cases) | **14%** | 23% |
+| Missing month: known-route model (3529 cases) | **19%** | 27% |
+| **All flight prices people see** (27% real fares, 7% reverse, 28% known-route model, 38% new-route model) | **13%** | 21% |
 
